@@ -1,0 +1,31 @@
+# Render.com Blueprint — 2027년 인생 챌린지 RPG (무료 플랜 기준 설정)
+# 사용법: Render 대시보드 → New → Blueprint → 이 저장소 선택 → Apply
+#
+# ⚠️ 무료 플랜은 영구 디스크를 붙일 수 없고 파일 시스템이 휘발성입니다.
+#    - 15분 동안 접속이 없으면 서비스가 잠들고, 다음 접속 때 깨어나느라 30~60초 걸립니다.
+#    - 재배포(Deploy) 또는 서비스 재시작 때 DATA_DIR(/data)의 challenge.db가 비워집니다.
+#    - 친구들과 오래 쓰려면 유료 디스크(아래 주석 참고)나 Railway 볼륨을 사용하세요.
+services:
+  - type: web
+    name: life-challenge-rpg
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 60 app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: DATA_DIR
+        value: /data
+      # HTTPS로만 쿠키를 보내도록(SameSite=Lax + Secure). 로컬 HTTP 테스트에서는 비워 두세요.
+      - key: COOKIE_SECURE
+        value: "1"
+      # 세션 서명 키 — Render가 안전한 랜덤 값으로 생성해 줍니다.
+      - key: SECRET_KEY
+        generateValue: true
+    # --- 유료 플랜(Starter 이상)에서 데이터를 영구 보존하려면 아래 주석을 해제하세요 ---
+    # disk:
+    #   name: challenge-data
+    #   mountPath: /data
+    #   sizeGB: 1
