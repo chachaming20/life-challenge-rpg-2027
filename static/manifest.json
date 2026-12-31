@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "2027년 인생 챌린지 RPG",
+  "short_name": "인생챌린지",
+  "description": "2027년, 올해의 목표를 게임처럼! 80개 챌린지 · 남/여 캐릭터 꾸미기와 펫 8종 · 인증샷 보너스 · 중장기 목표 · 파티 협동 · 실시간 랭킹",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F7FF",
+  "theme_color": "#3D4FD6",
+  "categories": ["games", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
